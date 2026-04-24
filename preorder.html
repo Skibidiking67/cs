@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pre-Order Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h2>KamoTech PH strips Pre-Order</h2>
+
+  <p class="description">
+    PH strips made from kamote tops. Organic, edible and relatively cheap.
+  </p>
+
+  <div id="errorMsg" class="error"></div>
+
+  <form onsubmit="return handleOrder()">
+
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <label>Product:</label>
+    <select id="variant">
+      <option value="">Select</option>
+      <option value="50 pcs" data-price="85">50 pcs (PHP 63.75)</option>
+      <option value="80 pcs" data-price="136">80 pcs (PHP 102)</option>
+      <option value="100 pcs" data-price="170">100 pcs (PHP 127.5)</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="quantity">
+
+    <label>Pickup Method:</label>
+    <select id="pickup" onchange="toggleAddress()">
+      <option value="">Select</option>
+      <option value="Delivery">Delivery</option>
+      <option value="Meetup">Meetup</option>
+    </select>
+
+    <div id="addressField" style="display:none;">
+      <label>Address:</label>
+      <input type="text" id="address">
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="terms">
+      <span>I accept terms and conditions</span>
+    </div>
+
+    <button type="button" onclick="loadPreviousOrder()">Load Previous Order</button>
+    <button type="submit">Submit</button>
+
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
